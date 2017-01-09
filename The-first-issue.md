@@ -11,9 +11,9 @@ In other words: Wich data structure should we choose?
 </p>
 
 In Backgammon, the board contain 24 triangles called "points" and a ridge called "bar" which contain the hit checkers.
-Therefore, the board is modelled by a two-dimensional array: T[i][j]
+Therefore, the board is modelled by a two-dimensional array: T[ i ][ j ]
 
-
+i : include &isin;
 
 There is a Chessboard :
 
