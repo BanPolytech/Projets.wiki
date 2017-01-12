@@ -6,7 +6,7 @@
 In other words: Wich data structure should we choose?
 
 <p align="center">
-<img src="http://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Bg-movement.svg/351px-Bg-movement.svg.png">
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image-echequier.png">
 <br>
 </p>
 
