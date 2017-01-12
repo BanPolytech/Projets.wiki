@@ -99,29 +99,29 @@ L'algorithme est récursif, il a pour paramètre la profondeur de la branche de 
 Voici notre algorithme min-max:
 
 `
-backtrack( prof )
-{
-C ←  coups possibles
-tmp ← +∞ ou -∞
-Si (prof < prof_max)   //si on se trouve sur une branche
-Alors:
-{
-	pour c ∈ C   //pour chaque coup c possible
-	{
-	Jouer c
-	v ← backtrack(prof + 1)
-tmp ← min(tmp, v) OU max(tmp, v)
-Annuler c
-Retourner tmp 
-}
-Retourner tmp
-}
-Sinon   //si on se trouve sur une feuille
-{
-v ← évalutation de l’échiquier
-Retourner v
-}
-}
+backtrack( prof )</br>
+{</br>
+C ←  coups possibles</br>
+tmp ← +∞ ou -∞</br>
+Si (prof < prof_max)   //si on se trouve sur une branche</br>
+Alors:</br>
+{</br>
+	pour c ∈ C   //pour chaque coup c possible</br>
+	{</br>
+	Jouer c</br>
+	v ← backtrack(prof + 1)</br>
+tmp ← min(tmp, v) OU max(tmp, v)</br>
+Annuler c</br>
+Retourner tmp </br>
+}</br>
+Retourner tmp</br>
+}</br>
+Sinon   //si on se trouve sur une feuille</br>
+{</br>
+v ← évalutation de l’échiquier</br>
+Retourner v</br>
+}</br>
+}</br>
 `
 
 <h1> Optimisation de l'algorithme: la coupure Alpha-Bêta</h1>
@@ -131,44 +131,46 @@ L’algorithme min-max fait calculer à l’ordinateur la totalité des coups po
 C’est pourquoi l’algorithme min-max est optimisé avec la coupure alpha-voici, alpha et bêta étants respectivement initialisés à -∞ et +∞, voici le nouvel algorithme:
 
 `
-fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */
-{
-Si (P est une feuille), Alors: 
-{
-retourner la valeur de P
-}
-Sinon
-{
-Si (P est un nœud Min)
-Alors
-{
-            	Val = ∞
-            	Pour tout enfant Pi de P, faire:
-{
-            	Val = Min(Val, ALPHABETA(Pi, alpha, beta))                
-               	si alpha ≥ Val alors  /* coupure alpha */
-                   	{
-		retourner Val
-               	}finsi    
-               	beta = Min(beta, Val)
-           }Fin pour           
-Sinon
-{
-Val = -∞
-Pour tout enfant Pi de P, faire:
-	{
-		Val = Max(Val, ALPHABETA(Pi, alpha, beta))                
-		Si (Val ≥ beta) Alors:  /* coupure beta */
-		{
-retourner Val
-}FinSi   
-alpha = Max(alpha, Val)
-}FinPour
-}Finsi
-Retourner Val
-}FinSi
-}
-`
+fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */</br>
+{</br>
+Si (P est une feuille), Alors: </br>
+{</br>
+retourner la valeur de P</br>
+}</br>
+Sinon</br>
+{</br>
+Si (P est un nœud Min)</br>
+Alors</br>
+{</br>
+            	Val = ∞</br>
+            	Pour tout enfant Pi de P, faire:</br>
+{</br>
+            	Val = Min(Val, ALPHABETA(Pi, alpha, beta))   </br>             
+               	si alpha ≥ Val alors  /* coupure alpha */</br>
+                   	{</br>
+		retourner Val</br>
+               	}finsi    </br>
+               	beta = Min(beta, Val)</br>
+           }Fin pour        </br>   
+Sinon</br>
+{</br>
+Val = -∞</br>
+Pour tout enfant Pi de P, faire:</br>
+	{</br>
+		Val = Max(Val, ALPHABETA(Pi, alpha, beta)) </br>               
+		Si (Val ≥ beta) Alors:  /* coupure beta */</br>
+		{</br>
+retourner Val</br>
+}FinSi   </br>
+alpha = Max(alpha, Val)</br>
+}FinPour</br>
+}Finsi</br>
+Retourner Val</br>
+}FinSi</br>
+}</br>
+
+
 
 <h2>Implémentation</h2>
 
+Eeet oui !!!!
