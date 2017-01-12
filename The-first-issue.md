@@ -35,9 +35,14 @@ RED : x
 
 <p>Dans une première partie dite, d’initialisation, on implémente d’abord l’échiquier avec les pions</p>
 <p>Dans la suite logique des choses, le programme va entrer dans une instance qui ne se finira que lorsque le joueur ou l’IA gagne. On peut ainsi définir des “règles” qui vont établir le déroulement des différentes étapes de jeu.</p>
-<p>Parmi celles-ci :</p>
+<p>La première étape donne pour but l’avancement de tous les pions du joueur dans le jan intérieur (les 6 dernières cases). Pour ce faire le joueur doit se plier à certaines règles</p>
+<p>Parmi lesquelles :</p>
 <ul>
-	<li>Un pion ne peut être déplacée vers une case vide ou une case contenant un seul pion adverse</li>
+<li>Un pion peut être déplacée vers une case vide ou une case contenant un seul pion adverse, dans ce cas il est “mangé” et posé au milieu de l’échiquier</li>
+	<li>Quand un pion a été “mangé” il ne peut rentrer que dans les 6 premières cases du joueur, en fonction donc des dés</li>
+	<li>Un joueur ne peut effectuer aucun autre mouvement tant qu’un de ses pions est sorti</li>
+	<li>Si on ne peut jouer un mouvement, il est dit “perdu”</li>
+	<li>A la différence des dames classiques, le saut se fait sans prise, les pions restent en jeu pendant toute la partie</li>
 </ul>
 
 
@@ -68,19 +73,23 @@ RED : x
 L’intelligence artificielle agit à travers la fonction backtrack, cette fonction suit l'algorithme min-max qui est basé sur les arbres.
 
 <p align="center">
-<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image-arbres-backtrack.png">
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_arbre_backtrack.png">
 <br>
 </p>
  
-L'algorithme est récursif, il a pour paramètre la profondeur de la branche de l’arbre à laquelle on se trouve. L’algorithme évalue tous les coups possibles pour l’IA et toutes les réponses possibles du joueur jusqu’à une certaine profondeur: un nombre maximal de coups fixé selon la difficulté du jeu. A chaque feuille de l’arbre, une fonction évaluera l'échiquier afin de savoir à quel point le coup sera favorable à l’IA
+L'algorithme est récursif, il a pour paramètre la profondeur de la branche de l’arbre à laquelle on se trouve. L’algorithme évalue tous les coups possibles pour l’IA et toutes les réponses possibles du joueur jusqu’à une certaine profondeur: un nombre maximal de coups fixé selon la difficulté du jeu. 
+À chaque feuille de l’arbre, une fonction évalue l'échiquier afin de savoir à quel point le coup sera favorable à l’IA. 
+À chaque branche, si c’est le tour de l’IA, on garde la plus grande valeur évaluée et si c’est le tour du joueur, on garde la plus petite valeur évaluée car on est part du principe que le joueur joue le coup le plus favorable pour lui (et donc défavorable pour l’IA).
 
 Voici notre algorithme min-max:
 
+backtrack( prof )
 <ul>
-<li>On évalue tous les coups possibles</li>
-<li>Si </li>
+<li>C ←  coups possibles</li>
+<li>tmp ← +∞ ou -∞ </li>
+<li>Si (prof < prof_max), Alors:</li>
 <ul>
-	<li>L’utilisateur choisit le premier pion qu’il va bouger</li>
+	<li>pour c </li>
 <li>On affiche tous les coups possibles de l’utilisateur avec ce pion</li>
 <li>L’utilisateur choisit son coup</li>
 <li>On applique le coup aux structures de données</li>
