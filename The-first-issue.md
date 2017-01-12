@@ -100,27 +100,27 @@ Voici notre algorithme min-max:
 
 ```C
 Fonction backtrack( prof )
-{<
-C ←  coups possibles
-tmp ← +∞ ou -∞
-Si (prof < prof_max)   //si on se trouve sur une branche
-Alors:
 {
-	pour c ∈ C   //pour chaque coup c possible
-	{
-	Jouer c
-	v ← backtrack(prof + 1)
-tmp ← min(tmp, v) OU max(tmp, v)
-Annuler c
-Retourner tmp 
-}
-Retourner tmp
-}
-Sinon   //si on se trouve sur une feuille
-{
-v ← évalutation de l’échiquier
-Retourner v
-}
+  C ←  coups possibles
+  tmp ← +∞ ou -∞
+  Si (prof < prof_max)   //si on se trouve sur une branche
+  Alors:
+  {
+    pour c ∈ C   //pour chaque coup c possible
+    {
+      Jouer c
+      v ← backtrack(prof + 1)
+      tmp ← min(tmp, v) OU max(tmp, v)
+      Annuler c
+      Retourner tmp 
+    }
+    Retourner tmp
+  }
+  Sinon   //si on se trouve sur une feuille
+  {
+    v ← évalutation de l’échiquier
+    Retourner v
+  }
 }
 ```
 
@@ -174,7 +174,11 @@ Retourner Val
 
 <h3>Structures de données</h3>
 
-L’échiquier est modélisé par un tableau à 2 dimensions
+L’échiquier est modélisé par un tableau à 2 dimensions: T[ i ][ j ]
+∈
+<ul>
+	<li>i ∈ [|1,24|] : c’est le numéro de case (voir image de l’échiquier plus haut)</li>
+<li>j ∈ {0,1} : c’est le numéro de case (voir image d</li>
 
 <h3>Modules</h3>
 
