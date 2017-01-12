@@ -133,58 +133,46 @@ L’algorithme min-max fait calculer à l’ordinateur la totalité des coups po
 C’est pourquoi l’algorithme min-max est optimisé avec la coupure alpha-voici, alpha et bêta étants respectivement initialisés à -∞ et +∞, voici le nouvel algorithme:
 
 ```
-fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */<br><br>
-{<br><br>
-Si (P est une feuille), Alors: <br><br>
-{<br><br>
-retourner la valeur de P<br><br>
-}<br><br>
-Sinon<br><br>
-{<br><br>
-Si (P est un nœud Min)<br><br>
-Alors<br><br>
-{<br><br>
-            	Val = ∞<br><br>
-            	Pour tout enfant Pi de P, faire:<br><br>
-{<br><br>
-            	Val = Min(Val, ALPHABETA(Pi, alpha, beta))   <br><br>             
-               	si alpha ≥ Val alors  /* coupure alpha */<br><br>
-                   	{<br><br>
-		retourner Val<br><br>
-               	}finsi    <br><br>
-               	beta = Min(beta, Val)<br><br>
-           }Fin pour        <br><br>   
-Sinon<br><br>
-{<br><br>
-Val = -∞<br><br>
-Pour tout enfant Pi de P, faire:<br><br>
+fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */
+{
+Si (P est une feuille), Alors: 
+{
+retourner la valeur de P
+}
+Sinon
+{
+Si (P est un nœud Min)
+Alors
+{
+            	Val = ∞
+            	Pour tout enfant Pi de P, faire:
+{
+            	Val = Min(Val, ALPHABETA(Pi, alpha, beta))             
+               	si alpha ≥ Val alors  /* coupure alpha */
+                   	{
+		retourner Val
+               	}finsi 
+               	beta = Min(beta, Val)
+           }Fin pour
+Sinon
+{
+Val = -∞
+Pour tout enfant Pi de P, faire:
 	{<br><br>
-		Val = Max(Val, ALPHABETA(Pi, alpha, beta)) <br><br>               
-		Si (Val ≥ beta) Alors:  /* coupure beta */<br><br>
-		{<br><br>
-retourner Val<br><br>
-}FinSi   <br><br>
-alpha = Max(alpha, Val)<br><br>
-}FinPour<br><br>
-}Finsi<br><br>
-Retourner Val<br><br>
-}FinSi<br><br>
-}<br><br>
+		Val = Max(Val, ALPHABETA(Pi, alpha, beta)) 
+		Si (Val ≥ beta) Alors:  /* coupure beta */
+		{
+retourner Val
+}FinSi
+alpha = Max(alpha, Val)
+}FinPour
+}Finsi
+Retourner Val
+}FinSi
+}
 ```
 
 <h2>Implémentation</h2>
 
 <h3>Structures de données</h3>
 
-Eeet oui !!!!
-La putain de sa m regarde ce que ca fait
-Essaye en faisant comme au debut genre br c’est niqué
-Faut faire
-<br><br> jcrois ou qu’un seul
-A voir
-
-Il manque les indentations
-Je vais tester avec <p>
-
-Att
-Psk regarde dans le truc de vectorisation comment c’est bien fait il doit y avoir une balise ou quoi
