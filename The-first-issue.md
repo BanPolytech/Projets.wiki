@@ -98,33 +98,33 @@ L'algorithme est récursif, il a pour paramètre la profondeur de la branche de 
 
 Voici notre algorithme min-max:
 
-`
+```
 <p>
-Fonction backtrack( prof )<br><br>
-{<br><br>
-C ←  coups possibles<br><br>
-tmp ← +∞ ou -∞<br><br>
-Si (prof < prof_max)   //si on se trouve sur une branche<br><br>
-Alors:<br><br>
-{<br><br>
-	pour c ∈ C   //pour chaque coup c possible<br><br>
-	{<br><br>
-	Jouer c<br><br>
-	v ← backtrack(prof + 1)<br><br>
-tmp ← min(tmp, v) OU max(tmp, v)<br><br>
-Annuler c<br><br>
-Retourner tmp <br><br>
-}<br><br>
-Retourner tmp<br><br>
-}<br><br>
-Sinon   //si on se trouve sur une feuille<br><br>
-{<br><br>
-v ← évalutation de l’échiquier<br><br>
-Retourner v<br><br>
-}<br><br>
-}<br><br>
+Fonction backtrack( prof )
+{<
+C ←  coups possibles
+tmp ← +∞ ou -∞
+Si (prof < prof_max)   //si on se trouve sur une branche
+Alors:
+{
+	pour c ∈ C   //pour chaque coup c possible
+	{
+	Jouer c
+	v ← backtrack(prof + 1)
+tmp ← min(tmp, v) OU max(tmp, v)
+Annuler c
+Retourner tmp 
+}
+Retourner tmp
+}
+Sinon   //si on se trouve sur une feuille
+{
+v ← évalutation de l’échiquier
+Retourner v
+}
+}
 </p>
-`
+```
 
 <h1> Optimisation de l'algorithme: la coupure Alpha-Bêta</h1>
 
@@ -158,7 +158,7 @@ Sinon
 {
 Val = -∞
 Pour tout enfant Pi de P, faire:
-	{<br><br>
+	{
 		Val = Max(Val, ALPHABETA(Pi, alpha, beta)) 
 		Si (Val ≥ beta) Alors:  /* coupure beta */
 		{
@@ -176,3 +176,6 @@ Retourner Val
 
 <h3>Structures de données</h3>
 
+L’échiquier est modélisé par un tableau à 2 dimensions
+
+<h3>Modules</h3>
