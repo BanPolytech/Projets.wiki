@@ -54,11 +54,11 @@ RED : x
 	<li>Sortir une dame de cette case</li>
 	<li>Effectuer un déplacement d’un pion situé sur une case plus élevée</li>
 </ul>
-	<li>Si le joueur ne possède pas de dame sur la case indiquée par le dé :</li>
-	<ul>
-		<li>Il possède un ou des pions sur une case plus élevée : Il doit jouer un de ces pions en l’avançant</li>
-		<li>Il ne possède plus de dames sur aucune des cases plus élevées : il doit sortir une dame de la case la plus élevée qu’il occupe</li>
-	</ul>
+<li>Si le joueur ne possède pas de dame sur la case indiquée par le dé :</li>
+<ul>
+	<li>Il possède un ou des pions sur une case plus élevée : Il doit jouer un de ces pions en l’avançant</li>
+	<li>Il ne possède plus de dames sur aucune des cases plus élevées : il doit sortir une dame de la case la plus élevée qu’il occupe</li>
+</ul>
 </ul>
 
 <p>Ainsi, d’un point de vue syntaxique, nous allons pouvoir nous référencer à ces règles pour pouvoir implémenter correctement toutes les mécaniques élémentaires du jeu.</p>
