@@ -99,29 +99,31 @@ L'algorithme est récursif, il a pour paramètre la profondeur de la branche de 
 Voici notre algorithme min-max:
 
 `
-backtrack( prof )</br>
-{</br>
-C ←  coups possibles</br>
-tmp ← +∞ ou -∞</br>
-Si (prof < prof_max)   //si on se trouve sur une branche</br>
-Alors:</br>
-{</br>
-	pour c ∈ C   //pour chaque coup c possible</br>
-	{</br>
-	Jouer c</br>
-	v ← backtrack(prof + 1)</br>
-tmp ← min(tmp, v) OU max(tmp, v)</br>
-Annuler c</br>
-Retourner tmp </br>
-}</br>
-Retourner tmp</br>
-}</br>
-Sinon   //si on se trouve sur une feuille</br>
-{</br>
-v ← évalutation de l’échiquier</br>
-Retourner v</br>
-}</br>
-}</br>
+<p>
+Fonction backtrack( prof )<br><br>
+{<br><br>
+C ←  coups possibles<br><br>
+tmp ← +∞ ou -∞<br><br>
+Si (prof < prof_max)   //si on se trouve sur une branche<br><br>
+Alors:<br><br>
+{<br><br>
+	pour c ∈ C   //pour chaque coup c possible<br><br>
+	{<br><br>
+	Jouer c<br><br>
+	v ← backtrack(prof + 1)<br><br>
+tmp ← min(tmp, v) OU max(tmp, v)<br><br>
+Annuler c<br><br>
+Retourner tmp <br><br>
+}<br><br>
+Retourner tmp<br><br>
+}<br><br>
+Sinon   //si on se trouve sur une feuille<br><br>
+{<br><br>
+v ← évalutation de l’échiquier<br><br>
+Retourner v<br><br>
+}<br><br>
+}<br><br>
+</p>
 `
 
 <h1> Optimisation de l'algorithme: la coupure Alpha-Bêta</h1>
@@ -130,47 +132,59 @@ L’algorithme min-max fait calculer à l’ordinateur la totalité des coups po
 
 C’est pourquoi l’algorithme min-max est optimisé avec la coupure alpha-voici, alpha et bêta étants respectivement initialisés à -∞ et +∞, voici le nouvel algorithme:
 
-`
-fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */</br>
-{</br>
-Si (P est une feuille), Alors: </br>
-{</br>
-retourner la valeur de P</br>
-}</br>
-Sinon</br>
-{</br>
-Si (P est un nœud Min)</br>
-Alors</br>
-{</br>
-            	Val = ∞</br>
-            	Pour tout enfant Pi de P, faire:</br>
-{</br>
-            	Val = Min(Val, ALPHABETA(Pi, alpha, beta))   </br>             
-               	si alpha ≥ Val alors  /* coupure alpha */</br>
-                   	{</br>
-		retourner Val</br>
-               	}finsi    </br>
-               	beta = Min(beta, Val)</br>
-           }Fin pour        </br>   
-Sinon</br>
-{</br>
-Val = -∞</br>
-Pour tout enfant Pi de P, faire:</br>
-	{</br>
-		Val = Max(Val, ALPHABETA(Pi, alpha, beta)) </br>               
-		Si (Val ≥ beta) Alors:  /* coupure beta */</br>
-		{</br>
-retourner Val</br>
-}FinSi   </br>
-alpha = Max(alpha, Val)</br>
-}FinPour</br>
-}Finsi</br>
-Retourner Val</br>
-}FinSi</br>
-}</br>
-
-
+```
+fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */<br><br>
+{<br><br>
+Si (P est une feuille), Alors: <br><br>
+{<br><br>
+retourner la valeur de P<br><br>
+}<br><br>
+Sinon<br><br>
+{<br><br>
+Si (P est un nœud Min)<br><br>
+Alors<br><br>
+{<br><br>
+            	Val = ∞<br><br>
+            	Pour tout enfant Pi de P, faire:<br><br>
+{<br><br>
+            	Val = Min(Val, ALPHABETA(Pi, alpha, beta))   <br><br>             
+               	si alpha ≥ Val alors  /* coupure alpha */<br><br>
+                   	{<br><br>
+		retourner Val<br><br>
+               	}finsi    <br><br>
+               	beta = Min(beta, Val)<br><br>
+           }Fin pour        <br><br>   
+Sinon<br><br>
+{<br><br>
+Val = -∞<br><br>
+Pour tout enfant Pi de P, faire:<br><br>
+	{<br><br>
+		Val = Max(Val, ALPHABETA(Pi, alpha, beta)) <br><br>               
+		Si (Val ≥ beta) Alors:  /* coupure beta */<br><br>
+		{<br><br>
+retourner Val<br><br>
+}FinSi   <br><br>
+alpha = Max(alpha, Val)<br><br>
+}FinPour<br><br>
+}Finsi<br><br>
+Retourner Val<br><br>
+}FinSi<br><br>
+}<br><br>
+```
 
 <h2>Implémentation</h2>
 
+<h3>Structures de données</h3>
+
 Eeet oui !!!!
+La putain de sa m regarde ce que ca fait
+Essaye en faisant comme au debut genre br c’est niqué
+Faut faire
+<br><br> jcrois ou qu’un seul
+A voir
+
+Il manque les indentations
+Je vais tester avec <p>
+
+Att
+Psk regarde dans le truc de vectorisation comment c’est bien fait il doit y avoir une balise ou quoi
