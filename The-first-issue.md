@@ -54,11 +54,11 @@ RED : x
 	<li>Sortir une dame de cette case</li>
 	<li>Effectuer un déplacement d’un pion situé sur une case plus élevée</li>
 </ul>
-<li>Si le joueur ne possède pas de dame sur la case indiquée par le dé :</li>
-<ul>
-	<li>Il possède un ou des pions sur une case plus élevée : Il doit jouer un de ces pions en l’avançant</li>
-	<li>Il ne possède plus de dames sur aucune des cases plus élevées : il doit sortir une dame de la case la plus élevée qu’il occupe</li>
-</ul>
+	<li>Si le joueur ne possède pas de dame sur la case indiquée par le dé :</li>
+	<ul>
+		<li>Il possède un ou des pions sur une case plus élevée : Il doit jouer un de ces pions en l’avançant</li>
+		<li>Il ne possède plus de dames sur aucune des cases plus élevées : il doit sortir une dame de la case la plus élevée qu’il occupe</li>
+	</ul>
 </ul>
 
 <p>Ainsi, d’un point de vue syntaxique, nous allons pouvoir nous référencer à ces règles pour pouvoir implémenter correctement toutes les mécaniques élémentaires du jeu.</p>
@@ -98,6 +98,7 @@ L'algorithme est récursif, il a pour paramètre la profondeur de la branche de 
 
 Voici notre algorithme min-max:
 
+`
 backtrack( prof )
 {
 C ←  coups possibles
@@ -121,6 +122,7 @@ v ← évalutation de l’échiquier
 Retourner v
 }
 }
+`
 
 <h1> Optimisation de l'algorithme: la coupure Alpha-Bêta</h1>
 
@@ -128,10 +130,10 @@ L’algorithme min-max fait calculer à l’ordinateur la totalité des coups po
 
 C’est pourquoi l’algorithme min-max est optimisé avec la coupure alpha-voici, alpha et bêta étants respectivement initialisés à -∞ et +∞, voici le nouvel algorithme:
 
+`
 fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */
 {
-Si (P est une feuille) 
-Alors:
+Si (P est une feuille), Alors: 
 {
 retourner la valeur de P
 }
@@ -140,27 +142,33 @@ Sinon
 Si (P est un nœud Min)
 Alors
 {
-            	Val = infini
-           pour tout enfant Pi de P faire
-               Val = Min(Val, ALPHABETA(Pi, alpha, beta))                
-               si alpha ≥ Val alors  /* coupure alpha */
-                   retourner Val
-               finsi    
-               beta = Min(beta, Val)
-           finpour            
-       sinon
-           Val = -infini
-           pour tout enfant Pi de P faire
-               Val = Max(Val, ALPHABETA(Pi, alpha, beta))                
-               si Val ≥ beta alors /* coupure beta */
-                   retourner Val
-               finsi   
-               alpha = Max(alpha, Val)
-           finpour
-       finsi
-   retourner Val
-   finsi
-}fin
+            	Val = ∞
+            	Pour tout enfant Pi de P, faire:
+{
+            	Val = Min(Val, ALPHABETA(Pi, alpha, beta))                
+               	si alpha ≥ Val alors  /* coupure alpha */
+                   	{
+		retourner Val
+               	}finsi    
+               	beta = Min(beta, Val)
+           }Fin pour           
+Sinon
+{
+Val = -∞
+Pour tout enfant Pi de P, faire:
+	{
+		Val = Max(Val, ALPHABETA(Pi, alpha, beta))                
+		Si (Val ≥ beta) Alors:  /* coupure beta */
+		{
+retourner Val
+}FinSi   
+alpha = Max(alpha, Val)
+}FinPour
+}Finsi
+Retourner Val
+}FinSi
+}
+`
 
-
+<h2>Implémentation</h2>
 
