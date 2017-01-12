@@ -98,7 +98,7 @@ L'algorithme est récursif, il a pour paramètre la profondeur de la branche de 
 
 Voici notre algorithme min-max:
 
-```
+```C
 Fonction backtrack( prof )
 {<
 C ←  coups possibles
@@ -130,7 +130,7 @@ L’algorithme min-max fait calculer à l’ordinateur la totalité des coups po
 
 C’est pourquoi l’algorithme min-max est optimisé avec la coupure alpha-voici, alpha et bêta étants respectivement initialisés à -∞ et +∞, voici le nouvel algorithme:
 
-```
+```C
 fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */
 {
 Si (P est une feuille), Alors: 
@@ -177,3 +177,4 @@ Retourner Val
 L’échiquier est modélisé par un tableau à 2 dimensions
 
 <h3>Modules</h3>
+
