@@ -29,3 +29,12 @@ There are White and Black checkers (or pawns) :
 BLACK : o
 
 RED : x
+
+<h2>Structure global du programme</h2>
+<ul>
+  <li>On initialise la partie en remplissant la matrice modélisant l’échiquier</li>
+  <li>La partie est lancée, tant qu'aucun joueur n'a pas sorti tous ses pions du tablier:</li>
+  <ul>
+    <li></li>
+  </ul>
+</ul>
