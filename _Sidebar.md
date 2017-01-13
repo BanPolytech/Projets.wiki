@@ -4,5 +4,11 @@
 </p>
 
 1. [Backgammon](https://github.com/BanPolytech/Projets/wiki/1ère-partie)
+* [Règles](https://github.com/BanPolytech/Projets/wiki/1ère-partie#règles)
+* [Règles](https://github.com/BanPolytech/Projets/wiki/1ère-partie#structure-globale-du-programme)
 2. [Intelligence Artificielle](https://github.com/BanPolytech/Projets/wiki/2ème-partie)
+* [Règles](https://github.com/BanPolytech/Projets/wiki/2ème-partie#fonction-backtrack)
+* [Règles](https://github.com/BanPolytech/Projets/wiki/2ème-partie#-optimisation-de-lalgorithme-la-coupure-alpha-bêta)
 3. [Implémentation](https://github.com/BanPolytech/Projets/wiki/3ème-partie)
+* [Règles](https://github.com/BanPolytech/Projets/wiki/3ème-partie#structures-de-données)
+* [Règles](https://github.com/BanPolytech/Projets/wiki/3ème-partie#modules)
