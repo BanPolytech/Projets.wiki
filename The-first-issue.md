@@ -175,7 +175,11 @@ fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */
 
 <h3>Structures de données</h3>
 
-L’échiquier est modélisé par un tableau à 2 dimensions: T[ i ][ j ]
+L’échiquier est modélisé par un tableau d’entiers à 2 dimensions: 
+```C
+int T[ 25 ][ 2 ];
+```
+Chaque case de l’échiquier est modélisée par T[i][j] avec:
 <ul>
 	<li>i ∈ [|1,24|] : c’est le numéro de case (voir image de l’échiquier plus haut)</li>
 <li>j ∈ {0,1} : </li>
@@ -189,6 +193,30 @@ L’échiquier est modélisé par un tableau à 2 dimensions: T[ i ][ j ]
 </ul>
 </ul>
 
+Nous avons besoin de 4 autres variables pour modéliser correctement le tableau, ce sont des compteurs donc ils sont entiers:
+<ul>
+	<li>Cimetiere_IA et Cimetiere_U comptent le nombre de pions morts</li>
+	<li>Sortie_IA et Sortie_U comptent le nombre de pions sorties de l’échiquier</li>
+</ul>
+
+```C
+int Cimetiere_IA;
+int Cimetiere_U;
+int Sortie_IA;
+int Sortie_U;
+```
+La fonction backtrack nécessite également l’existence d’une liste de coups possibles, cette liste sera modélisée par un tableau d’entiers:
+
+```C
+int Coups[];
+```
 
 <h3>Modules</h3>
+<p>On envisage dans un premier temps le découpage modulaire suivant :</p>
+<ul>
+<li>Module Initialisation qui va initialiser l’interface graphique ainsi que les structures de données</li>
+	<li>Module Gameplay qui va regrouper toutes les mécaniques du jeu traduites à partir des règles</li>
+	<li>Module IA qui va faire vivre l’ordinateur en lui permettant de jouer de la meilleur des manières</li>
+	<li>Module </li>
+</ul>
 
