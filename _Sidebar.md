@@ -4,8 +4,8 @@
 </p>
 
 1. [Backgammon](https://github.com/BanPolytech/Projets/wiki/1ère-partie)
-    [Règles](https://github.com/BanPolytech/Projets/wiki/1ère-partie#règles)
-    [Structure globale du programme](https://github.com/BanPolytech/Projets/wiki/1ère-partie#structure-globale-du-programme)
+    + [Règles](https://github.com/BanPolytech/Projets/wiki/1ère-partie#règles)
+    + [Structure globale du programme](https://github.com/BanPolytech/Projets/wiki/1ère-partie#structure-globale-du-programme)
 2. [Intelligence Artificielle](https://github.com/BanPolytech/Projets/wiki/2ème-partie)
     [Fonction backtrack](https://github.com/BanPolytech/Projets/wiki/2ème-partie#fonction-backtrack)
     [Optimisation de l'algorithme : la coupure alpha-bêta](https://github.com/BanPolytech/Projets/wiki/2ème-partie#-optimisation-de-lalgorithme-la-coupure-Alpha-Bêta)
