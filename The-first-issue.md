@@ -81,9 +81,9 @@ RED : x
 </ul>
 </ul>
 
-<h2>Intelligence Artificielle</h2>
+<h1>Intelligence Artificielle</h1>
 
-<h1>Fonction backtrack</h1>
+<h2>Fonction backtrack</h2>
 
 L’intelligence artificielle agit à travers la fonction backtrack, cette fonction suit l'algorithme min-max qui est basé sur les arbres.
 
@@ -124,7 +124,7 @@ Fonction backtrack( prof )
 }
 ```
 
-<h1> Optimisation de l'algorithme: la coupure Alpha-Bêta</h1>
+<h2> Optimisation de l'algorithme: la coupure Alpha-Bêta</h2>
 
 L’algorithme min-max fait calculer à l’ordinateur la totalité des coups possibles, or, dans certains cas, le parcours de toutes les branches d’un arbre est inutile:
 
