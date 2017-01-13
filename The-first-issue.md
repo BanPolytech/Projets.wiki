@@ -30,7 +30,7 @@ BLACK : o
 
 RED : x
 
-<h1>BACKGAMMON</h1>
+<h1>Backgammon</h1>
 <h2>Règles</h2>
 
 <p>Dans une première partie dite, d’initialisation, on implémente d’abord l’échiquier avec les pions</p>
