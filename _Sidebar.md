@@ -3,5 +3,5 @@
 <br>
 </p>
 
-[I- Backgammon](https://github.com/BanPolytech/Projets/wiki/1ère-partie)
-[II- Intelligence Artificielle](https://github.com/BanPolytech/Projets/wiki/2ème-partie)
+1. [Backgammon](https://github.com/BanPolytech/Projets/wiki/1ère-partie)
+2. [Intelligence Artificielle](https://github.com/BanPolytech/Projets/wiki/2ème-partie)
