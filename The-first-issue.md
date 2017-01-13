@@ -216,6 +216,6 @@ int Coups[];
 <ul>
 <li>Module **Initialisation** qui va initialiser l’interface graphique ainsi que les structures de données</li>
 	<li>Module **Gameplay** qui va regrouper toutes les mécaniques du jeu traduites à partir des règles</li>
-	<li>Module **IA** qui va faire vivre l’ordinateur en lui permettant de jouer de la meilleur des manières</li>
+	<li>Module <b>IA</b> qui va faire vivre l’ordinateur en lui permettant de jouer de la meilleur des manières</li>
 	<li>Module principal qui gérera les échanges entre le programme et son utilisateur</li>
 </ul>
