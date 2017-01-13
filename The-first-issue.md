@@ -133,40 +133,41 @@ C’est pourquoi l’algorithme min-max est optimisé avec la coupure alpha-voic
 ```C
 fonction ALPHABETA(P, alpha, beta) /* alpha est toujours inférieur à beta */
 {
-Si (P est une feuille), Alors: 
-{
-retourner la valeur de P
-}
-Sinon
-{
-Si (P est un nœud Min)
-Alors
-{
-            	Val = ∞
-            	Pour tout enfant Pi de P, faire:
-{
-            	Val = Min(Val, ALPHABETA(Pi, alpha, beta))             
-               	si alpha ≥ Val alors  /* coupure alpha */
-                   	{
-		retourner Val
-               	}finsi 
-               	beta = Min(beta, Val)
-           }Fin pour
-Sinon
-{
-Val = -∞
-Pour tout enfant Pi de P, faire:
-	{
-		Val = Max(Val, ALPHABETA(Pi, alpha, beta)) 
-		Si (Val ≥ beta) Alors:  /* coupure beta */
-		{
-retourner Val
-}FinSi
-alpha = Max(alpha, Val)
-}FinPour
-}Finsi
-Retourner Val
-}FinSi
+  Si (P est une feuille), Alors: 
+  {
+    retourner la valeur de P
+  }
+  Sinon
+  {
+    Si (P est un nœud Min)
+    Alors
+    {
+      Val = ∞
+      Pour tout enfant Pi de P, faire:
+      {
+        Val = Min(Val, ALPHABETA(Pi, alpha, beta))
+        si alpha ≥ Val alors  /* coupure alpha */
+        {
+          retourner Val
+        }finsi
+        beta = Min(beta, Val)
+      }Fin pour
+    }Finsi
+    Sinon
+    {
+      Val = -∞
+      Pour tout enfant Pi de P, faire:
+      {
+        Val = Max(Val, ALPHABETA(Pi, alpha, beta)) 
+        Si (Val ≥ beta) Alors:  /* coupure beta */
+        {
+          retourner Val
+        }FinSi
+        alpha = Max(alpha, Val)
+      }FinPour
+    }Finsinon
+    Retourner Val
+  }FinSinon
 }
 ```
 
@@ -175,10 +176,19 @@ Retourner Val
 <h3>Structures de données</h3>
 
 L’échiquier est modélisé par un tableau à 2 dimensions: T[ i ][ j ]
-∈
 <ul>
 	<li>i ∈ [|1,24|] : c’est le numéro de case (voir image de l’échiquier plus haut)</li>
-<li>j ∈ {0,1} : c’est le numéro de case (voir image d</li>
+<li>j ∈ {0,1} : </li>
+<ul>
+	<li>T[i][0] ∈ [|0,15|] : c’est le nombre de pions présent sur la case (ce nombre n’est pas limité par les règles du jeu)</li>
+	<li>T[i][1] ∈ {0,1} : c’est le numéro du joueur auxquels appartiennent les pions sur la case</li>
+	<ul>
+		<li>= 0 pour l’Utilisateur</li>
+		<li>= 1 pour l’IA</li>
+	</ul>
+</ul>
+</ul>
+
 
 <h3>Modules</h3>
 
