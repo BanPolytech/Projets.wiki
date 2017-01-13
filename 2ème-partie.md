@@ -45,6 +45,13 @@ Fonction backtrack( prof )
 
 L’algorithme min-max fait calculer à l’ordinateur la totalité des coups possibles, or, dans certains cas, le parcours de toutes les branches d’un arbre est inutile:
 
+<p align="center">
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_arbre_alphabeta1.png">
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_arbre_alphabeta2.png">
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_arbre_alphabeta3.png">
+<br>
+</p>
+
 C’est pourquoi l’algorithme min-max est optimisé avec la coupure alpha-voici, alpha et bêta étants respectivement initialisés à -∞ et +∞, voici le nouvel algorithme:
 
 ```C
