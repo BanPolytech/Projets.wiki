@@ -4,7 +4,7 @@
 </p>
 
 <ul>
-<li><url src="https://github.com/BanPolytech/Projets/wiki/1ère-partie">I] Backgammon</url></li>
-<li><url src="https://github.com/BanPolytech/Projets/wiki/2ème-partie">II] Intelligence Artificielle</url></li>
+<li><a src="https://github.com/BanPolytech/Projets/wiki/1ère-partie">I] Backgammon</a></li>
+<li><a src="https://github.com/BanPolytech/Projets/wiki/2ème-partie">II] Intelligence Artificielle</a></li>
 
 </ul>
