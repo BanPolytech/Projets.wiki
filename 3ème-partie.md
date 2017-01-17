@@ -49,3 +49,7 @@ typedef struct coup
 	<li>Module <b>IA</b> qui va faire vivre l’ordinateur en lui permettant de jouer de la meilleur des manières</li>
 	<li>Module principal qui gérera les échanges entre le programme et son utilisateur</li>
 </ul>
+
+<h2>Fonctions</h2>
+
+**coups_possibles()**: cette fonction retourne une liste composée de tous les coups possibles 
