@@ -12,3 +12,4 @@
 3. [Implémentation](https://github.com/BanPolytech/Projets/wiki/3ème-partie)
     + [Structures de données](https://github.com/BanPolytech/Projets/wiki/3ème-partie#structures-de-données)
     + [Modules](https://github.com/BanPolytech/Projets/wiki/3ème-partie#modules)
+    + [Fonctions](https://github.com/BanPolytech/Projets/wiki/3ème-partie#fonctions)
