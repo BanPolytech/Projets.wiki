@@ -52,6 +52,14 @@ typedef struct coup
 
 <h2>Fonctions</h2>
 
-<p><b>coups_possibles(prof)</b>: cette fonction retourne une liste composée de tous les coups possibles.</br>
-son paramètre <b>prof</b> est la profondeur de l'arbre de backtrack à laquelle on se trouve, prof%2 sera donc égale au numéro du joueur pour lequel on va anticiper les coups: 0 pour l'IA et 1 pour l'utilisateur</br>
-</p>
+<p><b>coups_possibles(prof)</b>: cette fonction retourne une liste composée de tous les coups possibles.</p>
+<p>Son paramètre <b>prof</b> est la profondeur de l'arbre de backtrack à laquelle on se trouve, prof%2 sera donc égale au numéro du joueur pour lequel on va anticiper les coups: 0 pour l'IA et 1 pour l'utilisateur</p>
+<p>Voici la structure de cette fonction:</p>
+<p>Pour chaque case de l'échiquier:</p>
+<p>Si le joueur en question possède des pions sur la case, Alors:</p>
+<ul>
+     <li>Pour chaque somme de combinaison de dés possibles:</li>
+     <ul>
+         <li>Si il est possible de placer une dame à la case correspondante, Alors ajouter le coup correspondant à la liste des coups</li>
+     </ul>
+</ul>
