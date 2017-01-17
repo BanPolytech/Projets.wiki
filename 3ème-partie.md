@@ -52,6 +52,6 @@ typedef struct coup
 
 <h2>Fonctions</h2>
 
-<p>**coups_possibles(prof)**: cette fonction retourne une liste composée de tous les coups possibles
-son paramètre **prof** est la profondeur de l'arbre de backtrack à laquelle on se trouve, prof%2 sera donc égale au numéro du joueur pour lequel on va anticiper les coups
+<p><b>coups_possibles(prof)</b>: cette fonction retourne une liste composée de tous les coups possibles.</br>
+son paramètre <b>prof</b> est la profondeur de l'arbre de backtrack à laquelle on se trouve, prof%2 sera donc égale au numéro du joueur pour lequel on va anticiper les coups: 0 pour l'IA et 1 pour l'utilisateur</br>
 </p>
