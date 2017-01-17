@@ -4,19 +4,16 @@
 
 L’échiquier est modélisé par un tableau d’entiers à 2 dimensions: 
 ```C
-int T[ 25 ][ 2 ];
+int T[ 25 ];
 ```
-Chaque case de l’échiquier est modélisée par T[i][j] avec:
+Chaque case de l’échiquier est modélisée par T[i] avec:
 <ul>
-	<li>i ∈ [|1,24|] : c’est le numéro de case (voir image de l’échiquier plus haut)</li>
-<li>j ∈ {0,1} : </li>
+	<li>i ∈ [|1,24|] :  c’est le numéro de case (voir image de l’échiquier plus haut)100: </li>
+<li>T[i] ∈ [|-15,15|]: il correspond au nombre de pions présents sur cette case</li>
 <ul>
-	<li>T[i][0] ∈ [|0,15|] : c’est le nombre de pions présent sur la case (ce nombre n’est pas limité par les règles du jeu)</li>
-	<li>T[i][1] ∈ {0,1} : c’est le numéro du joueur auxquels appartiennent les pions sur la case</li>
-	<ul>
-		<li>= 0 pour l’Utilisateur</li>
-		<li>= 1 pour l’IA</li>
-	</ul>
+	<li>T[i] ∈ [|-15,-1|] si c'est l'utilisateur qui a des pions sur cette case</li>
+	<li>T[i] = 0 si aucun pion n'est présent sur cette case</li>
+	<li>T[i] ∈ [|1,15|] si c'est l'IA qui a des pions sur cette case</li>
 </ul>
 </ul>
 
@@ -32,10 +29,16 @@ int Cimetiere_U;
 int Sortie_IA;
 int Sortie_U;
 ```
-La fonction backtrack nécessite également l’existence d’une liste de coups possibles, cette liste sera modélisée par un tableau d’entiers:
+La fonction backtrack nécessite également une structure de donnée représentant les coups possibles, nous avons choisi la structure de liste telle qu'on l'a étudiée cette année en cours d'Algorithmie car elle ne nécessite pas de connaitre le nombre total d'éléments:
 
 ```C
-int Coups[];
+typedef struct coup
+{
+	int joueur;
+	int depart;
+	int deplacement;
+	struct coup *suivant;
+}coup, *t_coup;
 ```
 
 <h2>Modules</h2>
