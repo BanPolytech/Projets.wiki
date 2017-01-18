@@ -63,3 +63,7 @@ typedef struct coup
          <li>Si il est possible de placer une dame à la case correspondante, Alors ajouter le coup correspondant à la liste des coups</li>
      </ul>
 </ul>
+
+<p><b>evaluation(joueur)</b>: cette fonction retourne un indice qui communiquera un "score" servant à déterminer l'avance du joueur dans la partie.</p>
+<p>Son paramètre est le joueur auquel on calculera ce "score"</p>
+<p>Cette valeur sera calculée en fonction de la position des pions du joueur. Plus les pions sont proches du jan intérieur du joueur, plus le score augmente. L'attribution des points par rapport aux cases se fera de telle manière :</p>
