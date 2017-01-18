@@ -38,6 +38,8 @@ typedef struct coup
 	int depart;
 	int deplacement;
 }coup;
+
+coup coups[n];
 ```
 
 <h2>Modules</h2>
