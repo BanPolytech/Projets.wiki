@@ -61,7 +61,7 @@ coup coups[n];
 <ul>
      <li>Pour chaque somme de combinaison de dés possibles:</li>
      <ul>
-         <li>Si il est possible de placer une dame à la case correspondante, Alors ajouter le coup correspondant à la liste des coups</li>
+         <li>Si il est possible de placer une dame à la case correspondante, Alors ajouter le coup correspondant au tableau de coups</li>
      </ul>
 </ul>
 
