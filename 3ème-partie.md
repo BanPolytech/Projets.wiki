@@ -29,7 +29,7 @@ int Cimetiere_U;
 int Sortie_IA;
 int Sortie_U;
 ```
-La fonction backtrack nécessite également une structure de donnée représentant les coups possibles, nous avons choisi la structure de liste telle qu'on l'a étudiée cette année en cours d'Algorithmie car elle ne nécessite pas de connaitre le nombre total d'éléments:
+La fonction backtrack nécessite également une structure de donnée représentant les coups possibles, nous avons choisi d'utiliser la structure ci-dessous et de la modéliser ensuite sous la forme d'un tableau. On aura donc un tableau de struct coup, autrement dit, un tableau de coups.
 
 ```C
 typedef struct coup
@@ -37,8 +37,7 @@ typedef struct coup
 	int joueur;
 	int depart;
 	int deplacement;
-	struct coup *suivant;
-}coup, *t_coup;
+}coup;
 ```
 
 <h2>Modules</h2>
