@@ -2,7 +2,7 @@
 
 <h2>Structures de données</h2>
 
-L’échiquier est modélisé par un tableau d’entiers à 2 dimensions: 
+L’échiquier est modélisé par un tableau d’entiers: 
 ```C
 int T[ 25 ];
 ```
