@@ -37,7 +37,7 @@ typedef struct coup
 	int joueur;
 	int depart;
 	int deplacement;
-}coup;
+}coup, *tpc;
 
 coup coups[n];
 ```
