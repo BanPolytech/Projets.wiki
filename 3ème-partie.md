@@ -8,7 +8,7 @@ int T[ 25 ];
 ```
 Chaque case de l’échiquier est modélisée par T[i] avec:
 <ul>
-	<li>i ∈ [|1,24|] :  c’est le numéro de case (voir image de l’échiquier plus haut)100: </li>
+	<li>i ∈ [|1,24|] :  c’est le numéro de case (voir image de l’échiquier plus haut) </li>
 <li>T[i] ∈ [|-15,15|]: il correspond au nombre de pions présents sur cette case</li>
 <ul>
 	<li>T[i] ∈ [|-15,-1|] si c'est l'utilisateur qui a des pions sur cette case</li>
