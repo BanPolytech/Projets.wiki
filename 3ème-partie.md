@@ -65,8 +65,8 @@ coup coups[n];
      </ul>
 </ul>
 
-<p><b>evaluation(joueur)</b>: cette fonction retourne un indice qui communiquera un "score" servant à déterminer l'avance du joueur dans la partie.</p>
-<p>Son paramètre est le joueur auquel on calculera ce "score"</p>
+<p><b>evaluation(joueur)</b>: cette fonction retourne un indice qui communiquera un "score" servant à déterminer l'avance de l'IA dans la partie.</p>
+<p>Ele n'a pas de paramètre car elle effectue la même action quelque soit </p>
 <p>Cette valeur sera calculée en fonction de la position des pions du joueur. Plus les pions sont proches du jan intérieur du joueur, plus le score augmente. L'attribution des points par rapport aux cases se fera de telle manière :</p>
 <img src="http://esteban.gobert.etu.perso.luminy.univ-amu.fr/backgammon_score.jpg">
 <p>Dans le cas de l'image, on voit que le score du joueur Noir est de : 2x1 + 5x2 + 3x4 + 5x8 = 64</p>
