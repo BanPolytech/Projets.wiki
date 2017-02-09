@@ -393,7 +393,7 @@ coup definir_coup(int joueur, int depart, int deplacement)
 
 Ce module contient toutes les fonctions permettant d'afficher l'échiquier en console:
 
-**afficher()**: cette fonction affiche le contenu des cases 
+**afficher()**: cette fonction affiche le contenu des cases de l'échiquier simplement de manière peu lisible, elle nous permettaitait de connaitre l'état de l'échiquier pendant nos tests sans se soucier des problèmes d'affichage.
 ```C
 void afficher(int T[25])
 {
@@ -404,3 +404,98 @@ void afficher(int T[25])
 	printf("\n");
 }
 ```
+
+<p><br//></p>
+**display()**: cette fonction affiche l'échiquier dans la console de manière lisible et intuitive. 
+Voici ce qu'elle renvoie en début de partie:
+
+<p align="center">
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_display.png">
+<br>
+</p>
+
+Les O représentent les pions de l'IA ou de J2 et les X représentent les pions de J1. 
+
+Voici son code:
+
+```C
+void display(int T[25], int Cimetiere_IA, int Cimetiere_U, int Sortie_IA, int Sortie_U)
+{
+	int k,i; //k: case du pion|i: hauteur du pion dans sa case
+	
+	k=13;
+	printf("\n");
+	printf("   14  16  18    19  21  23\n");
+	printf(" 13  15  17        20  22  24\n");
+	printf(" ____________________________\n");
+	printf("|%c'%c'%c'%c'%c'%c |%c |%c'%c'%c'%c'%c'%c |\\ Sortie : %d \n", pion(T[13],1),pion(T[14],1), pion(T[15],1), pion(T[16],1), pion(T[17],1), pion(T[18],1), pion(Cimetiere_IA,1), pion(T[19],1),pion(T[20],1), pion(T[21],1), pion(T[22],1), pion(T[23],1), pion(T[24],1), Sortie_U);
+	printf("|%c %c %c %c %c %c |%c |%c %c %c %c %c %c |\\  \n", pion(T[13],2),pion(T[14],2), pion(T[15],2), pion(T[16],2), pion(T[17],2), pion(T[18],2), pion(Cimetiere_IA,2), pion(T[19],2),pion(T[20],2), pion(T[21],2), pion(T[22],2), pion(T[23],2), pion(T[24],2));	
+	printf("|%c %c %c %c %c %c |%c |%c %c %c %c %c %c |\\  \n", pion(T[13],3),pion(T[14],3), pion(T[15],3), pion(T[16],3), pion(T[17],3), pion(T[18],3), pion(Cimetiere_IA,3), pion(T[19],3),pion(T[20],3), pion(T[21],3), pion(T[22],3), pion(T[23],3), pion(T[24],3));	
+	printf("|%c %c %c %c %c %c |%c |%c %c %c %c %c %c |\\  \n", pion(T[13],4),pion(T[14],4), pion(T[15],4), pion(T[16],4), pion(T[17],4), pion(T[18],4), pion(Cimetiere_IA,4), pion(T[19],4),pion(T[20],4), pion(T[21],4), pion(T[22],4), pion(T[23],4), pion(T[24],4));	
+
+	printf("|");
+	for (k=13;k<18;k++) pion_mil(T[k]);
+	pion_mil(T[k]);
+	printf("|");
+	pion_mil(Cimetiere_IA);
+	printf("|");
+	for (k=19;k<24;k++) pion_mil(T[k]);
+	pion_mil(T[k]);
+	printf("|\\\n");
+
+	printf("|            |  |            |\\\n");
+
+	printf("|");
+	for (k=12;k>7;k--) pion_mil(T[k]);
+	pion_mil(T[k]);
+	printf("|");
+	pion_mil(Cimetiere_U);
+	printf("|");
+	for (k=6;k>1;k--) pion_mil(T[k]);
+	pion_mil(T[k]);
+	printf("|\\\n");
+
+	printf("|%c %c %c %c %c %c |%c |%c %c %c %c %c %c |\\  \n", pion(T[12],4),pion(T[11],4), pion(T[10],4), pion(T[9],4), pion(T[8],4), pion(T[7],4), pion(Cimetiere_U,4), pion(T[6],4),pion(T[5],4), pion(T[4],4), pion(T[3],4), pion(T[2],4), pion(T[1],4));	
+	printf("|%c %c %c %c %c %c |%c |%c %c %c %c %c %c |\\  \n", pion(T[12],3),pion(T[11],3), pion(T[10],3), pion(T[9],3), pion(T[8],3), pion(T[7],3), pion(Cimetiere_U,3), pion(T[6],3),pion(T[5],3), pion(T[4],3), pion(T[3],3), pion(T[2],3), pion(T[1],3));	
+	printf("|%c %c %c %c %c %c |%c |%c %c %c %c %c %c |\\  \n", pion(T[12],2),pion(T[11],2), pion(T[10],2), pion(T[9],2), pion(T[8],2), pion(T[7],2), pion(Cimetiere_U,2), pion(T[6],2),pion(T[5],2), pion(T[4],2), pion(T[3],2), pion(T[2],2), pion(T[1],2));	
+	printf("|%c,%c,%c,%c,%c,%c |%c |%c,%c,%c,%c,%c,%c |\\ Sortie : %d \n", pion(T[12],1),pion(T[11],1), pion(T[10],1), pion(T[9],1), pion(T[8],1), pion(T[7],1), pion(Cimetiere_U,1), pion(T[6],1),pion(T[5],1), pion(T[4],1), pion(T[3],1), pion(T[2],1), pion(T[1],1), Sortie_IA);
+	printf(" TTTTTTTTTTTTTTTTTTTTTTTTTTTT\\\n");
+	printf(" 12  10   8         5   3   1\n");
+	printf("   11  9    7     6   4   2\n");
+	printf("\n");
+}
+```
+
+<p><br//></p>
+Cette fonction fait appel à 2 autres fonctions: **pion()** et **pion_mil()**
+
+```C
+char pion(int c,int i) //Renvoie un char représentant un pion IA 0
+{									//un pion adversaire X, ou le vide		
+	if (i > abs(c))
+		return ' ';
+	else if (c>0)
+		return 'O';
+	else
+		return 'X';
+}
+
+void pion_mil(int c)
+{	
+	if (abs(c) < 5)
+		printf("  ");
+	else if (abs(c) >= 10)
+		printf("1%c",abs(c)%10+48);
+	else if (abs(c) > 5 )
+		printf("%c ",abs(c)+48);
+	else if (c > 0)
+		printf("O ");
+	else
+		printf("X ");
+}
+```
+
+**pion()** renvoie un chaine de caractère: un espace, un X ou un O, ainsi on peut affficher une ligne de l'échiquier facilement avec un seul appel de **printf()**.
+
+**pion_mil()** ne renvoie quant à elle rien car elle affiche elle même la chaine de caractère correspondant au pion, ceci est dû au fait que les cases au sommet des flèches peuvent afficher un entier dans le cas ou la flèche contient plus de 5 pions.
+
