@@ -24,10 +24,10 @@ Nous avons besoin de 4 autres variables pour modéliser correctement le tableau,
 </ul>
 
 ```C
-int *Cimetiere_IA;
-int *Cimetiere_U;
-int *Sortie_IA;
-int *Sortie_U;
+int Cimetiere_IA;
+int Cimetiere_U;
+int Sortie_IA;
+int Sortie_U;
 ```
 La fonction backtrack nécessite également une structure de donnée représentant les coups possibles, nous avons choisi d'utiliser la structure ci-dessous et de la modéliser ensuite sous la forme d'un tableau. On aura donc un tableau de struct coup, autrement dit, un tableau de coups.
 
