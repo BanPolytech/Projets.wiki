@@ -48,7 +48,6 @@ coup coups[n];
 <li>Module <b>Initialisation</b> qui va initialiser l’interface graphique ainsi que les structures de données</li>
 	<li>Module <b>Gameplay</b> qui va regrouper toutes les mécaniques du jeu traduites à partir des règles</li>
 	<li>Module <b>Interface</b> qui va modéliser l'échiquier et indiquer visuellement les coups que le joueur peut effectuer</li>
-</ul>
 	<li>Module <b>IA</b> qui va faire vivre l’ordinateur en lui permettant de jouer de la meilleur des manières</li>
 	<li>Module principal qui gérera les échanges entre le programme et son utilisateur</li>
 </ul>
