@@ -5,12 +5,13 @@
 A la fin de la période du Projet:
 
 <ul>
-<li>Esteban a terminé le module **gameplay.h**</li>
-<li>Mathias a terminé les modules **initialisation.h**et **interface.h**</li>
-<li>Nous avons tous les deux travaillé sur le module **IA.h** mais il n'est pas terminé</li>
+<li>Esteban a terminé le module <b>gameplay.h</b></li>
+<li>Mathias a terminé les modules <b>initialisation.h</b> et <b>interface.h</b></li>
+<li>Nous avons tous les deux travaillé sur le module <b>IA.h</b> mais il n'est pas terminé</li>
 </ul>
 
-
+<p><br//></p>
+<p><br//></p>
 <h2>Module Initialisation:</h2>
 
 Ce module est uniquement composé de la fonction **initialiser_pions_plateau()** et de la déclaration de la structure **coup**
@@ -35,7 +36,8 @@ void initialiser_pions_plateau(int T[25])
 	T[24]=2;
 }
 ```
-
+<p><br//></p>
+<p><br//></p>
 <h2>Module Gameplay:</h2>
 
 Ce module contient toutes les mécaniques de jeu permettant de faire une partie joueur contre joueur ou une partie joueur contre IA:
@@ -118,15 +120,16 @@ void tour_joueur(int T[], int J, int *Cim_IA, int *Cim_U, int *S_IA, int *S_U) {
 }
 ```
 
-
-**lancer_de()** : cette fonction prend un entier "aléatoirement" et renvoie ce nombre modulo 6+1
+<p><br//></p>
+**lancer_de()** : cette fonction prend un entier "aléatoirement" et renvoie ce nombre modulo 6+1, elle représente un lancer de dé
 
 ```C
-int lancer_de(void) {
+int lancer_de(void) 
+{
 	return rand()%6+1;
 }
 ```
-
+<p><br//></p>
 **etape()**: cette fonction prend comme paramètre l’échiquier et le joueur en cours et renvoie l'étape dans laquelle on est:
 
 
@@ -138,7 +141,8 @@ int lancer_de(void) {
 
 
 ```C
-int etape(int T[], int J, int Cim_IA, int Cim_U, int S_IA, int S_U) {
+int etape(int T[], int J, int Cim_IA, int Cim_U, int S_IA, int S_U) 
+{
 	int i=0, sum=0;
 
 	if (J == U1) {
@@ -173,11 +177,12 @@ int etape(int T[], int J, int Cim_IA, int Cim_U, int S_IA, int S_U) {
 }
 ```
 
-
+<p><br//></p>
 **choix_coup()**: cette fonction prend comme paramètre l’échiquier (sans les sorties et cimetiere), le joueur et l'étape et renvoie la position du pion que le joueur a choisi de déplacer: 
 
 ```C
-int choix_coup(int T[], int joueur, int step) {
+int choix_coup(int T[], int joueur, int step) 
+{
 	int pos;
 
 	if(joueur == U1) {
@@ -206,11 +211,12 @@ int choix_coup(int T[], int joueur, int step) {
 }
 ```
 
-
+<p><br//></p>
 **possib_deplacement()**: cette fonction renvoie un tableau composé des déplacement possibles  à partir de la position et des dés mis en paramètre avec l'echiquier
 
 ```C
-tpc possib_deplacement(int T[], int de1, int de2, tpc c, int pos, int *taille) {
+tpc possib_deplacement(int T[], int de1, int de2, tpc c, int pos, int *taille) 
+{
 
 	tpc depl;
 	depl = (tpc)malloc(sizeof(coup));
@@ -229,6 +235,7 @@ tpc possib_deplacement(int T[], int de1, int de2, tpc c, int pos, int *taille) {
 }
 ```
 
+<p><br//></p>
 **choix_deplacement()**: cette fonction demande au joueur quel déplacement il souhaite effectuer pour le pion choisi préalablement puis elle applique ce déplacement à l'échiquier
 
 ```C
@@ -298,8 +305,13 @@ void choix_deplacement(int T[], int *de1, int *de2, tpc poss, int taille, int *C
 }
 ```
 
+
+<p><br//></p>
+**coups_possibles()**: cette fonction renvoie un tableau composé de tous les coups du joueur possibles à partir de toutes les combinaisons de dé et pour chaque pions disponibles
+
 ```C
-tpc coups_possibles(int T[], int joueur, int *taille, int step) {
+tpc coups_possibles(int T[], int joueur, int *taille, int step) 
+{
 
 	tpc poss;
 	poss = (tpc)malloc(sizeof(coup));
@@ -357,5 +369,38 @@ tpc coups_possibles(int T[], int joueur, int *taille, int step) {
 		
 	*taille = k;
 	return poss;
+}
+```
+
+<p><br//></p>
+**definir_coup()**: cette fonction renvoie un coup ayant pour composants ceux indiqués en paramètre
+
+```C
+coup definir_coup(int joueur, int depart, int deplacement) 
+{
+	coup c;
+	c.joueur = joueur;
+	c.depart = depart;
+	c.deplacement = deplacement;
+
+	return c;
+}
+```
+
+<p><br//></p>
+<p><br//></p>
+<h2>Module Interface:</h2>
+
+Ce module contient toutes les fonctions permettant d'afficher l'échiquier en console:
+
+**afficher()**: cette fonction affiche le contenu des cases 
+```C
+void afficher(int T[25])
+{
+	int i;
+	
+	for (i=1;i<13;i++)
+		printf("%d: %d    %d: %d\n",i,T[i],i+13,T[i+13]);
+	printf("\n");
 }
 ```
