@@ -54,8 +54,8 @@ coup coups[n];
 
 <h2>Fonctions</h2>
 
-<p><b>coups_possibles(prof)</b>: cette fonction retourne une liste composée de tous les coups possibles.</p>
-<p>Son paramètre <b>prof</b> est la profondeur de l'arbre de backtrack à laquelle on se trouve, prof%2 sera donc égale au numéro du joueur pour lequel on va anticiper les coups: 0 pour l'IA et 1 pour l'utilisateur</p>
+<p><b>coups_possibles(joueur)</b>: cette fonction retourne une liste composée de tous les coups possibles.</p>
+<p>Son paramètre <b>joeuur</b> est le joueur pour lequel on calcul les coups possibles : 0 pour l'IA et 1 pour l'utilisateur</p>
 <p>Voici la structure de cette fonction:</p>
 <p>Pour chaque case de l'échiquier:</p>
 <p>Si le joueur en question possède des pions sur la case, Alors:</p>
