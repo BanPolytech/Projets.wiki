@@ -499,3 +499,12 @@ void pion_mil(int c)
 
 **pion_mil()** ne renvoie quant à elle rien car elle affiche elle même la chaine de caractère correspondant au pion, ceci est dû au fait que les cases au sommet des flèches peuvent afficher un entier dans le cas ou la flèche contient plus de 5 pions.
 
+**display_pions_possibles_gen()**: cette fonction affiche l'échiquier en mettant les pions disponibles du joueur en couleur (rouge pour J1 et vert pour l'IA ou J2), voici ce qu'elle renvoie:
+
+<p align="center">
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_display_pions1.png">
+<br>
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_display_pions2.png">
+<br>
+</p>
+
