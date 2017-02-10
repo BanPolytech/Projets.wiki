@@ -13,3 +13,8 @@
     + [Structures de données](https://github.com/BanPolytech/Projets/wiki/3ème-partie#structures-de-données)
     + [Modules](https://github.com/BanPolytech/Projets/wiki/3ème-partie#modules)
     + [Fonctions](https://github.com/BanPolytech/Projets/wiki/3ème-partie#fonctions)
+4. [Bilan d'avancement](https://github.com/BanPolytech/Projets/wiki/3ème-partie)
+    + [Initialisation:](https://github.com/BanPolytech/Projets/wiki/Bilan-d'Avancement#module-initialisation)
+    + [Gameplay](https://github.com/BanPolytech/Projets/wiki/Bilan-d'Avancement#module-gameplay)
+    + [Interface](https://github.com/BanPolytech/Projets/wiki/Bilan-d'Avancement#module-interface)
+    + [IA](https://github.com/BanPolytech/Projets/wiki/Bilan-d'Avancement#module-ia)
