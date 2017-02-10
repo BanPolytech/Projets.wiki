@@ -403,6 +403,9 @@ Le premier élément de ce module est la déclaration de la directive processeur
 #endif
 ```
 
+Ainsi, pour afficher du texte en rouge, il faut effectuer la commande **couleur("31");**, afficher le texte avec **printf()** puis réinitialiser la commande **couleur("0");**
+
+
 Dans un environnement Windows, cette directive processeur serait remplacée par la fonction:
 ```C
 void color(int t,int f)
@@ -558,6 +561,12 @@ Cette fonction fait appel aux fonctions **display_coups_possibles_cim()**, **dis
 <h2>Module IA:</h2>
 
 Ce module contient toutes les fonctions permettant à l'IA de choisir le meilleur coup qu'elle puisse effectuer.
+Il contient 3 variables constantes: 
+<ul>
+<li>PROF_MAX qui sera définie à 4 dans le cadre de notre projet, la difficulté à battre l'IA augmente avec cette constante</li>
+<li>MIN = 0, c'est le plus petit score associé à un échiquier, il remplace -∞ dans l’algorithme backtrack</li>
+<li>MIN = 8 * 15 = 120, c'est le plus gros score associé à un échiquier, il remplace +∞ dans l’algorithme backtrack</li>
+</ul>
 
 **backtrack_rec()**: cette fonction correspond à la fonction back_track telle qu'elle nous a été présentée.
 ```C
@@ -599,15 +608,19 @@ int backtrack_rec(int profondeur, int T[], int *Cim_IA, int *Cim_U, int *S_IA, i
 }
 ```
 
-**backtrack()**: cette fonction est la fonction d'appel de bactrac_rec. Elle   on applique l'algorithme backtrack afin de connaitre le meilleur score que ce coup peut entrainer puis on compare ce score avec le meilleur score qu'on a retenue, si ce score fraichement calculé est le plus grand, alors on retiens son indice dans 
+**backtrack()**: cette fonction est la fonction d'appel de bactrack_rec(). Elle   on applique l'algorithme backtrack afin de connaitre le meilleur score que ce coup peut entraîner puis on compare ce score avec le meilleur score qu'on a retenue, si le nouveau score est le plus grand, alors on retiens son indice dans 
 
 <ul>
-<li>On initialise un tableau  de coup possible pour l'IA avec les dés qu'elle a obtenu</li>
+<li>On initialise une variable temporaire _tmp_à MIN</li>
+<li>On initialise un tableau de coup possible pour l'IA avec les dés qu'elle a obtenu</li>
 <li>Pour chaque coup possible:</li>
 <ul>
+<li>On joue ce coup</li>
+<li>On applique <b>backtrack-rec</b> à l'échiquier et on affecte le score obtenu à une variable _score_</li>
+<li>On déjoue ce coup</li>
+<li>Si _score_ est supérieur à _tmp_, alors on affecte ce score à _tmp_ et on retiens l'indice du coup dans le tableau des coups possibles</li>
 </ul>
-<li></li>
-<li></li>
+<li>On retourne le coup dont l'indice est celui retenue par la boucle for</li>
 </ul>
 
 ```C
@@ -668,3 +681,138 @@ int evaluer(int T[])
 }
 ```
 
+**possib_deplacement_departIA()**: cette fonction permet de retenir tous les coups que l'IA peut avec avec ses dés parmis tous les coups possibles, elle rencoie donc un tableau de coups
+```C
+tpc possib_deplacement_departIA(int T[], int de1, int de2, tpc c, int *taille) 
+{
+	tpc depl;
+	depl = (tpc)malloc(sizeof(coup));
+	//printf("malloc depl\n");
+	int i=0, j=0;
+
+	for(i=0; i < *taille; i++) {\
+		if (c[i].deplacement == de1 || c[i].deplacement == de2) {
+			depl = (tpc)realloc(depl, sizeof(coup) * (j + 1));
+			depl[j] = c[i];
+			j++;
+		}
+	}
+	*taille = j;	//taille change pour la nouvelle taille de la table de "deplacements"
+	return depl;
+}
+```
+
+**min()** et **max()** sontdes fonctions élémentaires utilisées dans un algrotihme backtrack:
+```C
+int min(int a,int b)
+{
+	return (a <= b) ? a : b;
+} 
+
+int max(int a,int b)
+{	
+	return (a > b) ? a : b; 
+}
+```
+
+
+**jouer()** et **dejouer()** sont des fonctions qui appliquent ou annulent un coup rentré en paramètre à l'échiquier:
+```C
+void jouer(coup coup_a_jouer, int T[], int *Cim_IA, int *Cim_U, int *S_IA, int *S_U, int * mange, int * sort)
+{
+	if(coup_a_jouer.joueur == U1) {
+		if (T[coup_a_jouer.depart + coup_a_jouer.deplacement] == 1) {
+			T[coup_a_jouer.depart + coup_a_jouer.deplacement] -= 1;
+			*Cim_IA += 1;
+			*mange = 1;
+		}
+		if (coup_a_jouer.depart == 0) {
+			*Cim_U -= 1;
+		} else {
+			T[coup_a_jouer.depart] += 1;
+		}
+		if (coup_a_jouer.depart + coup_a_jouer.deplacement == 25) {
+			*S_U += 1;
+			*sort = 1;
+		} else {
+			T[coup_a_jouer.depart + coup_a_jouer.deplacement] -= 1;
+		}
+	} else if (coup_a_jouer.joueur == IA) {
+		if (T[coup_a_jouer.depart + coup_a_jouer.deplacement] == -1) {
+			T[coup_a_jouer.depart + coup_a_jouer.deplacement] += 1;
+			*Cim_U += 1;
+			*mange = 1;
+		}
+		if (coup_a_jouer.depart == 25) {
+			*Cim_IA -= 1;
+		} else {
+			T[coup_a_jouer.depart] -= 1;
+		}
+		if (coup_a_jouer.depart + coup_a_jouer.deplacement == 0) {
+			*S_IA += 1;
+			*sort = 1;			
+		} else {
+			T[coup_a_jouer.depart - coup_a_jouer.deplacement] += 1;
+		}
+	}
+}
+
+void dejouer(coup coup_a_jouer, int T[], int *Cim_IA, int *Cim_U, int *S_IA, int *S_U, int * mange, int * sort)
+{
+	if(coup_a_jouer.joueur == U1) {
+		if (*mange == 1) {
+			T[coup_a_jouer.depart + coup_a_jouer.deplacement] += 1;
+			*Cim_IA -= 1;
+		}
+		if (coup_a_jouer.depart == 0) {
+			*Cim_U += 1;
+		} else {
+			T[coup_a_jouer.depart] -= 1;
+		}
+		if (*sort == 1) {
+			*S_U -= 1;
+		} else {
+			T[coup_a_jouer.depart + coup_a_jouer.deplacement] += 1;
+		}
+	} else if (coup_a_jouer.joueur == IA) {
+		if (*mange == 1) {
+			T[coup_a_jouer.depart + coup_a_jouer.deplacement] -= 1;
+			*Cim_U -= 1;
+		}
+		if (coup_a_jouer.depart == 25) {
+			*Cim_IA += 1;
+		} else {
+			T[coup_a_jouer.depart] += 1;
+		}
+		if (*sort == 1) {
+			*S_IA -= 1;				
+		} else {
+			T[coup_a_jouer.depart - coup_a_jouer.deplacement] -= 1;
+		}
+	}
+}
+```
+
+
+**tour_IA()**: cette fonction joue le rôle de **tour_joueur()** pour l'IA, elle choisit le coup avec **back_track()** et le joue avec **jouer()**
+```C
+void tour_IA(int T[], int *Cim_IA, int *Cim_U, int *S_IA, int *S_U) 
+{
+	coup coup_choisi;
+	int de1, de2, mange = 0, sort = 0;
+
+	printf("\n\nTOUR DE L'IA\n");
+
+	srand(time(NULL)); // initialisation de rand
+	de1 = lancer_de();
+	de2 = lancer_de();
+
+	printf("Dés qu'obtiens l'IA: de1: %d   de2: %d\n\n",de1,de2 );
+
+	coup_choisi=backtrack(de1, de2, T, Cim_IA, Cim_U, S_IA, S_U );
+	jouer(coup_choisi, T, Cim_IA, Cim_U, S_IA, S_U, &mange, &sort);
+	display(T, *Cim_IA, *Cim_U, *S_IA, *S_U);
+
+	printf("\nFIN DU TOUR DE L'IA\n\n");
+}
+```
