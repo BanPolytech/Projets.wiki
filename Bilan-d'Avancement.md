@@ -611,14 +611,14 @@ int backtrack_rec(int profondeur, int T[], int *Cim_IA, int *Cim_U, int *S_IA, i
 **backtrack()**: cette fonction est la fonction d'appel de bactrack_rec(). Elle   on applique l'algorithme backtrack afin de connaitre le meilleur score que ce coup peut entraîner puis on compare ce score avec le meilleur score qu'on a retenue, si le nouveau score est le plus grand, alors on retiens son indice dans 
 
 <ul>
-<li>On initialise une variable temporaire _tmp_à MIN</li>
+<li>On initialise une variable temporaire <i>tmp</i> à MIN</li>
 <li>On initialise un tableau de coup possible pour l'IA avec les dés qu'elle a obtenu</li>
 <li>Pour chaque coup possible:</li>
 <ul>
 <li>On joue ce coup</li>
-<li>On applique <b>backtrack-rec</b> à l'échiquier et on affecte le score obtenu à une variable _score_</li>
+<li>On applique <b>backtrack-rec</b> à l'échiquier et on affecte le score obtenu à une variable <i>score</i></li>
 <li>On déjoue ce coup</li>
-<li>Si _score_ est supérieur à _tmp_, alors on affecte ce score à _tmp_ et on retiens l'indice du coup dans le tableau des coups possibles</li>
+<li>Si <i>score</i> est supérieur à _tmp_, alors on affecte ce score à <i>tmp</i> et on retiens l'indice du coup dans le tableau des coups possibles</li>
 </ul>
 <li>On retourne le coup dont l'indice est celui retenue par la boucle for</li>
 </ul>
