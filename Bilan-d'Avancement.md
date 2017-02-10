@@ -391,9 +391,30 @@ coup definir_coup(int joueur, int depart, int deplacement)
 <p><br//></p>
 <h2>Module Interface:</h2>
 
-Ce module contient toutes les fonctions permettant d'afficher l'échiquier en console:
+Le premier élément de ce module est la déclaration de la directive processeur **couleur()** qui permet d'afficher de la couleur dans la console Linux:
 
-**afficher()**: cette fonction affiche le contenu des cases de l'échiquier simplement de manière peu lisible, elle nous permettaitait de connaitre l'état de l'échiquier pendant nos tests sans se soucier des problèmes d'affichage.
+```C
+#ifndef COULEURS
+#define COULEURS
+
+#define couleur(param) printf("\033[%sm",param)
+
+
+#endif
+```
+
+Dans un environnement Windows, cette directive processeur serait remplacée par la fonction:
+```C
+void color(int t,int f)
+{
+        HANDLE H=GetStdHandle(STD_OUTPUT_HANDLE);
+            SetConsoleTextAttribute(H,f*16+t);
+}
+```
+
+Ce module contient également toutes les fonctions permettant d'afficher l'échiquier en console:
+
+**afficher()**: cette fonction affiche le contenu des cases de l'échiquier simplement de manière peu lisible, elle nous permettait de connaître l'état de l'échiquier pendant nos tests sans se soucier des problèmes d'affichage.
 ```C
 void afficher(int T[25])
 {
@@ -499,7 +520,7 @@ void pion_mil(int c)
 
 **pion_mil()** ne renvoie quant à elle rien car elle affiche elle même la chaine de caractère correspondant au pion, ceci est dû au fait que les cases au sommet des flèches peuvent afficher un entier dans le cas ou la flèche contient plus de 5 pions.
 
-**display_pions_possibles_gen()**: cette fonction affiche l'échiquier en mettant les pions disponibles du joueur en couleur (rouge pour J1 et vert pour l'IA ou J2), voici ce qu'elle renvoie:
+**display_pions_possibles()**: cette fonction affiche l'échiquier en mettant les pions disponibles du joueur en couleur (rouge pour J1 et vert pour l'IA ou J2), voici ce qu'elle renvoie:
 
 <p align="center">
 <img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_display_pions1.png">
@@ -508,3 +529,4 @@ void pion_mil(int c)
 <br>
 </p>
 
+Cette fonction fait appel à 
