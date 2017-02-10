@@ -534,8 +534,8 @@ Cette fonction fait appel aux fonctions **display_pions_possibles_cim()** et **d
 <ul>
 <li><b>possibles_pion_mil_J1()</b> et <b>possibles_pion_mil_J2()</b> affichant les pions disponibles au sommet des flèches</li>
 <li><b>possibles_pion_haut_J1()</b> et <b>possibles_pion_haut_J2()</b> affichant les pions disponibles en haut du plateau</li>
-<li>possibles_pion_bas_J1()</b> et <b>possibles_pion_bas_J2()</b> affichant les pions disponibles en bas du plateau</li>
-<li>possibles_pion_J1()</b> et <b>possibles_pion_J2()</b> affichant les pions disponibles dans le reste du plateau</li>
+<li><b>possibles_pion_bas_J1()</b> et <b>possibles_pion_bas_J2()</b> affichant les pions disponibles en bas du plateau</li>
+<li><b>possibles_pion_J1()</b> et <b>possibles_pion_J2()</b> affichant les pions disponibles dans le reste du plateau</li>
 </ul>
 
 Ces fonctions utilisent le même principe que **pion_mil()**.
@@ -556,3 +556,115 @@ Cette fonction fait appel aux fonctions **display_coups_possibles_cim()**, **dis
 <p><br//></p>
 <p><br//></p>
 <h2>Module IA:</h2>
+
+Ce module contient toutes les fonctions permettant à l'IA de choisir le meilleur coup qu'elle puisse effectuer.
+
+**backtrack_rec()**: cette fonction correspond à la fonction back_track telle qu'elle nous a été présentée.
+```C
+int backtrack_rec(int profondeur, int T[], int *Cim_IA, int *Cim_U, int *S_IA, int *S_U )
+{
+	//printf("Récursion de back track profondeur %d\n",profondeur );
+
+	tpc C;
+	int tmp, nbcoup,joueur,step,c,eval;
+	int mange = 0, sort = 0;
+
+	joueur=profondeur%2;
+	step = etape(T, joueur, *Cim_IA, *Cim_U, *S_IA, *S_U);
+
+	//C <- COUPS POSSIBLES
+	C=coups_possibles(T, joueur, &nbcoup, step);
+
+	//INITIALISATION DE TMP
+	tmp = (joueur) ? MAX : MIN;
+
+	if (profondeur < PROF_MAX)
+	{ //On est sur un noeud
+		//POUR c ∈ C
+		for (c=0; c<nbcoup; c++) 
+		{
+			mange = 0; sort = 0;
+			jouer(C[c], T, Cim_IA, Cim_U, S_IA, S_U, &mange, &sort);
+			eval=backtrack_rec(profondeur + 1, T, Cim_IA, Cim_U, S_IA, S_U );
+			tmp = (joueur) ?  min(tmp, eval) : max (tmp, eval); 
+			dejouer(C[c], T, Cim_IA, Cim_U, S_IA, S_U, &mange, &sort); 
+		}
+		return tmp;
+	}
+	else
+	{ //On est sur une feuille
+		eval=evaluer(T);
+		return eval;
+	}
+}
+```
+
+**backtrack()**: cette fonction est la fonction d'appel de bactrac_rec. Elle   on applique l'algorithme backtrack afin de connaitre le meilleur score que ce coup peut entrainer puis on compare ce score avec le meilleur score qu'on a retenue, si ce score fraichement calculé est le plus grand, alors on retiens son indice dans 
+
+<ul>
+<li>On initialise un tableau  de coup possible pour l'IA avec les dés qu'elle a obtenu</li>
+<li>Pour chaque coup possible:</li>
+<ul>
+</ul>
+<li></li>
+<li></li>
+</ul>
+
+```C
+coup backtrack(int de1, int de2, int T[], int *Cim_IA, int *Cim_U, int *S_IA, int *S_U )
+{
+	tpc CoupsPoss, coups;
+	coup choix;
+	int c, step, taillecoup = 0, tailleposs = 0, tmp,score, num_choix;
+	int mange = 0, sort = 0;
+
+	step = etape(T, IA, *Cim_IA, *Cim_U, *S_IA, *S_U);
+	coups = coups_possibles(T, IA, &taillecoup, step); //tous les coups avec toutes combinaisons de dés 
+
+	do {
+		CoupsPoss = possib_deplacement_departIA(T, de1, de2, coups, &tailleposs);
+		if(tailleposs <= 0) {
+			free(CoupsPoss);
+		}
+	}while(tailleposs <= 0);
+	tmp = MIN;
+
+	for (c= 0; c < tailleposs; c++)
+	{
+
+		printf("Appel de backtrack_rec \n");
+
+		mange = 0; sort = 0;
+		jouer(CoupsPoss[c], T, Cim_IA, Cim_U, S_IA, S_U, &mange, &sort);
+		score = backtrack_rec(1, T, Cim_IA, Cim_U, S_IA, S_U);
+		dejouer(CoupsPoss[c], T, Cim_IA, Cim_U, S_IA, S_U, &mange, &sort);
+		if (score > tmp)
+		{
+			num_choix = c;
+			tmp = score;
+		}
+	}
+	return CoupsPoss[num_choix];
+}
+```
+
+**evaluer()**: Cette fonction évalue l'échiquier tel qu'on l'a expliqué dans l'analyse:
+```C
+int evaluer(int T[])
+{
+	int k, somme=0;
+	for (k=1; k<24; k++)
+	{
+		if (k>=19 && k<=24 && T[k]>0)
+			somme+=1*T[k];
+		else if (k>=13 && k<=18 && T[k]>0)
+			somme+=2*T[k];
+		else if (k>=7 && k<=12 && T[k]>0)
+			somme+=4*T[k];
+		else if (k>=1 && k<=6 && T[k]>0)
+			somme+=8*T[k];
+	}
+	return somme;
+}
+```
+
