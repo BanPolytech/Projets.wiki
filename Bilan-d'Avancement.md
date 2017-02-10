@@ -488,7 +488,7 @@ void display(int T[25], int Cimetiere_IA, int Cimetiere_U, int Sortie_IA, int So
 ```
 
 <p><br//></p>
-Cette fonction fait appel à 2 autres fonctions: **pion()** et **pion_mil()**
+Cette fonction fait appel à 2 autres fonctions: **pion()** pour l'affichage des pions à l'intérieur des flèches et **pion_mil()** pour l'affichage des pions au sommet des flèches
 
 ```C
 char pion(int c,int i) //Renvoie un char représentant un pion IA 0
@@ -529,4 +529,30 @@ void pion_mil(int c)
 <br>
 </p>
 
-Cette fonction fait appel à 
+Cette fonction fait appel aux fonctions **display_pions_possibles_cim()** et **display_pions_possibles_gen()**, des fonctions faisait plus d'une centaine de lignes chacunes et faisant elles mêmes appel aux fonctions:
+
+<ul>
+<li><b>possibles_pion_mil_J1()</b> et <b>possibles_pion_mil_J2()</b> affichant les pions disponibles au sommet des flèches</li>
+<li><b>possibles_pion_haut_J1()</b> et <b>possibles_pion_haut_J2()</b> affichant les pions disponibles en haut du plateau</li>
+<li>possibles_pion_bas_J1()</b> et <b>possibles_pion_bas_J2()</b> affichant les pions disponibles en bas du plateau</li>
+<li>possibles_pion_J1()</b> et <b>possibles_pion_J2()</b> affichant les pions disponibles dans le reste du plateau</li>
+</ul>
+
+Ces fonctions utilisent le même principe que **pion_mil()**.
+
+**display_coups_possibles()**: à partir de la position d'un de ses pions, cette fonction affiche les cases dans lesquelles le joueur peut déplacer son pion, elle renvoie:
+
+
+<p align="center">
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_display_pions3.png">
+<br>
+<img src="http://mathias.hadji.etu.perso.luminy.univ-amu.fr/image_display_pions4.png">
+<br>
+</p>
+
+Cette fonction fait appel aux fonctions **display_coups_possibles_cim()**, **display_coups_possibles_gen()**, **possibles_coups_J1()**, **possibles_coups_mil_J1()**, **possibles_coups_J2()**et **possibles_coups_mil_J2()**
+
+
+<p><br//></p>
+<p><br//></p>
+<h2>Module IA:</h2>
