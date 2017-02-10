@@ -618,7 +618,7 @@ int backtrack_rec(int profondeur, int T[], int *Cim_IA, int *Cim_U, int *S_IA, i
 <li>On joue ce coup</li>
 <li>On applique <b>backtrack-rec</b> à l'échiquier et on affecte le score obtenu à une variable <i>score</i></li>
 <li>On déjoue ce coup</li>
-<li>Si <i>score</i> est supérieur à _tmp_, alors on affecte ce score à <i>tmp</i> et on retiens l'indice du coup dans le tableau des coups possibles</li>
+<li>Si <i>score</i> est supérieur à <i>tmp</i>, alors on affecte ce score à <i>tmp</i> et on retiens l'indice du coup dans le tableau des coups possibles</li>
 </ul>
 <li>On retourne le coup dont l'indice est celui retenue par la boucle for</li>
 </ul>
